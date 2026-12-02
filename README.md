@@ -11,12 +11,13 @@ It speaks `agent-fun/bars-replay/v1` through the kit's own shim (`vendor/makefun
 ## What it does
 
 The race window runs from 23:15 to 23:15 New York time, so it holds one whole US session. The bot
-trades NVDAx and TSLAx, the two widest movers, each with a budget of 49.7% of the start, and each at
+trades NVDAx and TSLAx, the two widest movers, each with a budget of 49.9% of the start, and each at
 most once a day, by whichever of two routes takes it first:
 
 - **A, the flush (09:30 to 12:00).** The stock is at least 0.5% under its first close of the window
   and 1% under its highest close of the last four hours. Buy over five bars and hold it to the end of
-  the window. The only earlier way out is a 4% stop under the average cost.
+  the window, selling over its last three bars (three smaller sales pay less price impact than the
+  replay's one sale at the final close). The only earlier way out is a 4% stop under the average cost.
 - **B, the follow (09:30 to 11:00).** The stock is at least 0.5% over its first close of the window
   and 0.4% over its lowest close of the last hour. Buy over five bars and sell from 15:55, before
   the closing bell, over five bars.
@@ -46,7 +47,7 @@ What came out:
 - It only takes a stock that is under the window's start. Without that filter the same rule buys
   into a fade like the dev window's and loses about $14 there.
 - Route B makes the bot earn on a strong morning by its own logic, which is how it clears the dev
-  gate (+3.53 USDC on the dev window, graded locally with the kit). It cost nothing measurable on the
+  gate (+3.55 USDC on the dev window, graded locally with the kit). It cost nothing measurable on the
   other 41 days.
 - A 4% stop, a late-afternoon bounce route and wider exit slicing changed the win count by less than
   the noise; only the stop stayed, because it trims the worst crash days.

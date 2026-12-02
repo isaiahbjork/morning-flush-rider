@@ -25,8 +25,9 @@ import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/m
 
 const STOCKS = ['NVDAX', 'TSLAX'];
 const FILLER = 'SPYX';
-const BUDGET = 497_000_000n; // quote units (USDC x 10^6) per stock: 49.7% of the start
+const BUDGET = 499_000_000n; // quote units (USDC x 10^6) per stock: 49.9% of the start (each slice is also held under the 50% cap)
 const SLICES = 5;
+const END_SLICES = 3; // a position still held is sold over the last three bars, not dumped at the final close
 const MINUTE = 60_000;
 const BARS = 1440; // both windows are 24 hours of one-minute bars
 
@@ -155,6 +156,7 @@ function stepSleeve(state: BarsState, s: Sleeve, i: number, minute: number, bars
     // close over the average price paid, less one.
     const gain = Number(state.value(s.symbol, pos.qty)) / Number(pos.cost) - 1;
     let exit = false;
+    if (barsLeft <= END_SLICES) exit = true; // three smaller sales pay less price impact than one
     if (s.route === 'A' && gain <= -A_STOP) exit = true;
     if (s.route === 'B' && minute >= B_OUT && minute < 23 * 60) exit = true;
     if (exit) {
