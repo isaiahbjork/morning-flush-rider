@@ -1,0 +1,6 @@
+{
+  "name": "morning-flush-rider",
+  "private": true,
+  "type": "module",
+  "description": "A bars-replay/v1 bot for make.fun's 24-hour tokenized-stock race. No dependencies: node main.ts"
+}
